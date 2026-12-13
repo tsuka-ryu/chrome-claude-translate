@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Claude Page Translator の設定</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <style>
+    body { min-height: 100vh; padding: 48px 24px; }
+    main { max-width: 520px; margin: 0 auto; }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .card .field + .field { margin-top: 16px; }
+    .card input, .card select { background-color: var(--bg); }
+    #conn { display: flex; align-items: center; gap: 10px; }
+    #conn .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+    #conn.ok .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    #conn.ng .dot { background: var(--danger); }
+    #conn.ng #connText { color: var(--danger); }
+    .note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    #saved { color: var(--success); font-size: 12px; opacity: 0; transition: opacity .2s; }
+    #saved.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>設定</h1>
+    <p class="sub">Claude Page Translator</p>
+
+    <section class="card">
+      <div id="conn"><span class="dot"></span><span id="connText">Claude Code との接続を確認中…</span></div>
+      <p class="note">翻訳はこの Mac の Claude Code（claude コマンド）で行います。ログイン中のアカウントの利用枠を使うので、APIキーは不要です。</p>
+    </section>
+
+    <section class="card">
+      <label class="field"><span>モデル</span>
+        <select id="model">
+          <option value="sonnet">Sonnet（既定・速さと品質のバランス）</option>
+          <option value="opus">Opus（高品質・利用枠を多く使う）</option>
+          <option value="haiku">Haiku（最速）</option>
+          <option value="default">Claude Code の既定に従う</option>
+        </select>
+      </label>
+      <label class="field"><span>考える深さ（effort）</span>
+        <select id="effort">
+          <option value="low">low（既定・速い）</option>
+          <option value="medium">medium</option>
+          <option value="high">high（丁寧・遅い）</option>
+        </select>
+      </label>
+      <label class="field"><span>既定の翻訳先言語</span>
+        <input id="targetLang" type="text" placeholder="日本語" />
+      </label>
+    </section>
+
+    <div class="row">
+      <button id="save" class="btn primary">保存</button>
+      <span id="saved">保存しました</span>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

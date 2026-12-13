@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Page Translator",
+  "version": "0.2.0",
+  "description": "ページのレイアウトを崩さずに、Claude でテキストだけを翻訳します。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "Claude で翻訳",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuRn7c5eE/Qwa9I2BejSw1jD0RyMT1vxxCmOtvWn0UxyoQf54ijkemiGYmV/01GyDXtIq/Mb0uj1R/ryauljNLHHnrFudpgRV7v9TqeLnXAiQKo9CFyLXFGCgOPKLldcNrvXZSR86mUsXsmneYrGM/xiE14sfqp3JDWuiPo5Qhe7CUvF41tQt9PMxjKE9di7Nn4HI6yDfUDIE4TqbbcNXEYRLQHNAYusUssbk+BEPOmQ4xk8Rl02OqPjPLc7iQw87XERU8+tXqX4dWIETPYrS2lC64RQO2pBMx2CHs/ofi6g9pphVl1j7sJvqI9UAAak1T7l1ujz1dz7Cwu7YZrtl3wIDAQAB"
+}

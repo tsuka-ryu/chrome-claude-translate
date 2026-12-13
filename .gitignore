@@ -1,0 +1,5 @@
+.DS_Store
+native-host/run-host.sh
+*.log
+node_modules/
+.env*

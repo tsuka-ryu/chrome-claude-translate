@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Claude で翻訳</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <style>
+    body { width: 300px; padding: 16px; }
+    header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .logo {
+      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), #b4532a); color: #fff; font-weight: 700; font-size: 14px;
+    }
+    header h1 { font-size: 14px; font-weight: 600; margin: 0; }
+    header p { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+    .progress { height: 4px; border-radius: 2px; background: var(--surface-2); margin-top: 14px; overflow: hidden; display: none; }
+    .progress.show { display: block; }
+    #status:empty { display: none; }
+    .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+    #status { margin-top: 10px; min-height: 1.4em; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    #status.error { color: var(--danger); }
+    #status.ok { color: var(--success); }
+    footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    footer a { font-size: 12px; color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 6px; }
+    .dot.ok { background: var(--success); box-shadow: 0 0 6px var(--success); }
+    .dot.ng { background: var(--danger); }
+    #conn { font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">訳</div>
+    <div>
+      <h1>Claude Page Translator</h1>
+      <p>レイアウトはそのまま、文字だけ翻訳</p>
+    </div>
+  </header>
+
+  <label class="field">
+    <span>翻訳先の言語</span>
+    <input id="lang" type="text" placeholder="日本語" />
+  </label>
+
+  <div class="actions">
+    <button id="translate" class="btn primary">ページを翻訳</button>
+    <button id="restore" class="btn ghost">元に戻す</button>
+  </div>
+
+  <div class="progress" id="progress"><div id="bar"></div></div>
+  <div id="status"></div>
+
+  <footer>
+    <span id="conn"><span class="dot" id="dot"></span><span id="connText">接続を確認中…</span></span>
+    <a href="#" id="options">設定 →</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
